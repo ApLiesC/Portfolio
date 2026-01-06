@@ -9,5 +9,5 @@ export const projects = [
 ];
 
 export const socials = [
-  { name: 'GitHub', url: 'https://github.com/ApLiesC' },
+  { name: 'ApLiesC', url: 'https://github.com/ApLiesC' },
 ];
