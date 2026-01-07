@@ -1,0 +1,23 @@
+export interface Education {
+  institution: string;
+  degree: string;
+  duration: string;
+  location: string;
+  faculty?: string;      // Optional Specific Faculty/College
+  details?: string[];  // Optional: Bullet points
+  link?: string;       // Optional: Website
+}
+
+export const educationData: Education[] = [
+  {
+    institution: "Chiang Mai University",
+    faculty: "College of Arts, Media and Technology (CAMT)",
+    degree: "Bachelor of Science (Software Engineering)",
+    duration: "2023 — Present",
+    location: "Chiang Mai, Thailand",
+    details: [
+      "Will add relevant courses here",
+    ],
+    link: "https://www.camt.cmu.ac.th"
+  },
+];
