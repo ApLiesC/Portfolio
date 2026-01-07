@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { projects } from '../data/portfolio'
+import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard.vue'
 </script>
 

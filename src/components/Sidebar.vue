@@ -27,5 +27,5 @@
 </template>
 
 <script setup lang="ts">
-    import { socials } from '../data/portfolio'
+    import { socials } from '../data/socials'
 </script>
