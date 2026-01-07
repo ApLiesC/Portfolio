@@ -9,10 +9,9 @@ import Education from './Education.vue'
   <div class="lg:ml-[30%] min-h-screen bg-slate-950 text-slate-300 px-6 md:px-12 lg:px-24 py-24">
     <div class="max-w-2xl">
       <About />
-      <Education/>
       <TechStack />
       <ProjectsGrid />
-      
-      </div>
+      <Education/>
+    </div>
   </div>
 </template>

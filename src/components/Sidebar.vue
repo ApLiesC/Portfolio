@@ -5,8 +5,8 @@
             <h2 class="text-4xl text-slate-400 mt-4 font-medium tracking-tight">Software Engineer</h2>
             <p class="text-2xl text-slate-500 mt-4 leading-relaxed">Chiang Mai, Thailand</p>
         
-            <nav class="mt-16 space-y-8">
-                <a v-for="link in ['About', 'Tech Stack', 'Projects']" 
+            <nav class="mt-16 space-y-4">
+                <a v-for="link in ['About', 'Education' ,'Tech Stack', 'Projects']" 
                 :key="link"
                 :href="`#${link.toLowerCase().replace(' ', '')}`" 
                 class="block text-xl font-bold uppercase tracking-[0.2em] text-slate-500 hover:text-slate-100 transition-colors">

@@ -5,7 +5,7 @@ import ProjectCard from './ProjectCard.vue'
 
 <template>
   <section id="projects" class="mb-32 scroll-mt-24">
-    <h3 class="text-slate-100 font-bold mb-8 uppercase tracking-widest text-sm">Projects</h3>
+    <h3 class="text-slate-100 font-bold mb-8 uppercase tracking-widest text-xl">Projects</h3>
     <div class="space-y-6">
       <ProjectCard 
         v-for="project in projects" 

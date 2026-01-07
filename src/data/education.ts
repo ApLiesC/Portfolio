@@ -1,7 +1,7 @@
 export interface Education {
   institution: string;
-  degree: string;
-  duration: string;
+  degree?: string;
+  duration?: string;
   location: string;
   faculty?: string;      // Optional Specific Faculty/College
   details?: string[];  // Optional: Bullet points
@@ -15,9 +15,12 @@ export const educationData: Education[] = [
     degree: "Bachelor of Science (Software Engineering)",
     duration: "2023 — Present",
     location: "Chiang Mai, Thailand",
-    details: [
-      "Will add relevant courses here",
-    ],
     link: "https://www.camt.cmu.ac.th"
   },
+  {
+    institution: "Nakornpayap International School",
+    degree: "High School Diploma",
+    duration: "2011 — 2023",
+    location: "Chiang Mai, Thailand",
+  }
 ];

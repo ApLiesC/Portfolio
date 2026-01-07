@@ -4,7 +4,7 @@ import { educationData } from '../data/education'
 
 <template>
   <section id="education" class="mb-48 scroll-mt-24">
-    <h3 class="text-slate-100 font-bold mb-12 uppercase tracking-[0.2em] text-sm">
+    <h3 class=" text-xl text-slate-100 font-bold mb-12 uppercase tracking-[0.2em]">
       Education
     </h3>
     
@@ -24,11 +24,11 @@ import { educationData } from '../data/education'
           {{ edu.faculty }}
         </p>
 
-        <p class="text-lg text-slate-400 mt-1 font-normal italic opacity-90">
+        <p class="text-lg text-slate-400 mt-2 font-normal italic opacity-90">
           {{ edu.degree }}
         </p>
         
-        <p class="text-slate-500 mt-4 text-base flex items-center gap-2">
+        <p class="text-slate-500 mt-2 text-base flex items-center gap-2">
           {{ edu.location }}
         </p>
 
