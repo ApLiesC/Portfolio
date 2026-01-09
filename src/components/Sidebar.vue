@@ -2,10 +2,10 @@
     <aside class="lg:fixed lg:w-[30%] h-screen p-16 flex flex-col justify-between bg-slate-950 border-r border-slate-800">
         <div>
             <h1 class="text-6xl text-slate-100 font-bold tracking-tight">Apisit Liesmann</h1>
-            <h2 class="text-4xl text-slate-400 mt-4 font-medium tracking-tight">Software Engineer</h2>
+            <h2 class="text-4xl text-slate-400 mt-4 font-medium tracking-tight">Full Stack <br> Web Developer</h2>
             <p class="text-2xl text-slate-500 mt-4 leading-relaxed">Chiang Mai, Thailand</p>
         
-            <nav class="mt-16 space-y-4">
+            <nav class="mt-14 space-y-4">
                 <a v-for="link in ['About', 'Education' ,'Tech Stack', 'Projects']" 
                 :key="link"
                 :href="`#${link.toLowerCase().replace(' ', '')}`" 
