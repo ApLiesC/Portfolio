@@ -6,12 +6,11 @@ import GridBackground from './assets/GridBackground.vue' // New import
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-slate-950 selection:bg-sky-500/30 overflow-x-hidden">
-    <GridBackground />
+  <div class="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden">
     
     <Sidebar />
     <Content />
 
-    <GrainBackground />
+    <GrainBackground/>
   </div>
 </template>
