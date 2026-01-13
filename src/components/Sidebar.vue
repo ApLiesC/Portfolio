@@ -7,7 +7,7 @@
             <p class="text-3xl text-slate-600 font-medium leading-relaxed pt-2">Thailand</p>
         </div>
 
-        <nav class="flex-grow flex items-center">
+        <nav class="grow flex items-center">
             <div class="space-y-4 w-full">
                 <a v-for="link in ['About', 'Education' ,'Tech Stack', 'Projects']" 
                 :key="link"

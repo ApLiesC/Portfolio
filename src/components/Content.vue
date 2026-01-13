@@ -6,8 +6,8 @@ import Education from './Education.vue'
 </script>
 
 <template>
-  <div class="lg:ml-110 min-h-screen text-slate-300 px-6 md:px-12 lg:px-24 py-24">
-    <div class="max-w-full">
+  <div class="lg:ml-110 min-h-screen text-slate-300 p-20">
+    <div class="max-w-6xl">
       <About />
       <TechStack />
       <ProjectsGrid />

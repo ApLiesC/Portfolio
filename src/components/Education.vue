@@ -3,8 +3,8 @@ import { educationData } from '../data/education'
 </script>
 
 <template>
-  <section id="education" class="mb-48 scroll-mt-24">
-    <h3 class=" text-xl text-slate-100 font-bold mb-12 uppercase tracking-[0.2em]">
+  <section id="education" class="mb-5">
+    <h3 class="text-2xl font-bold uppercase tracking-[0.2em] text-slate-400ont-bold mb-5">
       Education
     </h3>
     
