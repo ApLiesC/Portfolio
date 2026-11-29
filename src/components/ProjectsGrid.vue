@@ -4,12 +4,12 @@ import ProjectCard from './ProjectCard.vue'
 </script>
 
 <template>
-  <section id="projects" class="mb-48 scroll-mt-24">
-    <h3 class="text-xl text-slate-100 font-bold mb-12 uppercase tracking-[0.2em]">
-      Tech Stack
-    </h3>
+  <section id="projects" class="mb-40">
+  <h3 class="mb-5 text-center text-[42px] leading-none font-bold text-white min-[810px]:text-[74px] min-[1080px]:text-left min-[1080px]:text-[90px]">
+    PROJECTS
+  </h3>
     
-    <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-10">
       <ProjectCard 
         v-for="project in projects" 
         :key="project.title"
