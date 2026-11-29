@@ -5,8 +5,12 @@ import { technologies } from '../data/technologies'
 
 <template>
   <section id="techstack" class="mb-40">
-    <h3 class="text-2xl font-bold uppercase tracking-[0.2em] text-slate-400ont-bold mb-5">
-      Tech Stack
+    <h3
+      class="mb-10 text-center text-[42px] leading-none font-bold text-white
+             min-[810px]:text-[74px]
+             min-[1080px]:text-left min-[1080px]:text-[90px]"
+    >
+      TECH STACK
     </h3>
     
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
