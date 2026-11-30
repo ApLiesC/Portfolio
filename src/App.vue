@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 import { ref, nextTick } from 'vue'
 
@@ -12,27 +13,30 @@ const selectedProject = ref<Project | null>(null)
 const contentScrollPosition = ref(0)
 
 function openProject(project: Project) {
-  // Remember the current scroll position
   contentScrollPosition.value = window.scrollY
-
   selectedProject.value = project
 
-  // Prevent the background page from scrolling
   document.body.style.overflow = 'hidden'
 }
 
 async function closeProject() {
   selectedProject.value = null
-
   document.body.style.overflow = ''
 
-  // Wait until the original content is rendered again
   await nextTick()
 
-  // Restore the previous scroll position
-  window.scrollTo({
-    top: contentScrollPosition.value,
-    behavior: 'instant',
+  requestAnimationFrame(() => {
+    const projectsSection = document.getElementById('projects')
+
+    if (!projectsSection) return
+
+    const top =
+      projectsSection.getBoundingClientRect().top + window.scrollY
+
+    window.scrollTo({
+      top,
+      behavior: 'smooth',
+    })
   })
 }
 </script>
@@ -40,7 +44,10 @@ async function closeProject() {
 <template>
   <div class="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden">
 
-    <Sidebar />
+    <Sidebar
+      :detail-open="!!selectedProject"
+      @close-project="closeProject"
+    />
 
     <main class="relative min-h-screen lg:ml-110">
 
@@ -80,7 +87,7 @@ async function closeProject() {
 }
 
 .project-slide-leave-active {
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.6, 1);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1);
 }
 
 .project-slide-enter-from,

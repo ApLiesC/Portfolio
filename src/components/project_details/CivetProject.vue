@@ -1,20 +1,36 @@
 <script setup lang="ts">
+import { nextTick } from 'vue'
 import type { Project } from '../../data/projects'
+
+const emit = defineEmits<{
+  close: []
+}>()
 
 defineProps<{
   project: Project
 }>()
 
-defineEmits<{
-  close: []
-}>()
+async function backToProjects() {
+  emit('close')
+
+  await nextTick()
+
+  const element = document.getElementById('projects')
+
+  if (!element) return
+
+  const top = element.getBoundingClientRect().top + window.scrollY
+
+  // Instant scroll, no animation
+  window.scrollTo(0, top)
+}
 </script>
 
 <template>
   <div class="min-h-screen p-10 md:p-20 text-slate-300">
 
     <button
-      @click="$emit('close')"
+      @click="backToProjects"
       class="mb-12 flex items-center gap-3 text-slate-400 hover:text-white transition-colors"
     >
       <span class="text-xl">←</span>
