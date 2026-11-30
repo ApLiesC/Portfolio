@@ -13,15 +13,42 @@ const emit = defineEmits<{
 
 const links = [
   { label: 'About', id: 'about' },
-  { label: 'Education', id: 'education' },
   { label: 'Tech Stack', id: 'techstack' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Education', id: 'education' },
 ]
+
+// Custom vertical slide scrolling
+function animateScrollTo(target: number) {
+  const start = window.scrollY
+  const distance = target - start
+  const duration = 900
+  let startTime: number | null = null
+
+  function animate(currentTime: number) {
+    if (startTime === null) startTime = currentTime
+
+    const elapsed = currentTime - startTime
+    const progress = Math.min(elapsed / duration, 1)
+
+    // Smooth acceleration and deceleration
+    const eased = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2
+
+    window.scrollTo(0, start + distance * eased)
+
+    if (progress < 1) {
+      requestAnimationFrame(animate)
+    }
+  }
+
+  requestAnimationFrame(animate)
+}
 
 async function scrollToSection(section: string) {
   await nextTick()
 
-  // Wait for the detail page to close and the main content to render
   requestAnimationFrame(() => {
     const element = document.getElementById(section)
 
@@ -29,10 +56,7 @@ async function scrollToSection(section: string) {
 
     const top = element.getBoundingClientRect().top + window.scrollY
 
-    window.scrollTo({
-      top,
-      behavior: 'smooth',
-    })
+    animateScrollTo(top)
   })
 }
 
@@ -81,7 +105,7 @@ async function handleSidebarClick() {
           v-for="link in links"
           :key="link.id"
           type="button"
-          @click="navigateToSection(link.id)"
+          @click.stop="navigateToSection(link.id)"
           class="block w-full text-left text-2xl font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-100 transition-colors"
         >
           {{ link.label }}

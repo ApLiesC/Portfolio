@@ -25,18 +25,9 @@ async function closeProject() {
 
   await nextTick()
 
-  requestAnimationFrame(() => {
-    const projectsSection = document.getElementById('projects')
-
-    if (!projectsSection) return
-
-    const top =
-      projectsSection.getBoundingClientRect().top + window.scrollY
-
-    window.scrollTo({
-      top,
-      behavior: 'smooth',
-    })
+  window.scrollTo({
+    top: contentScrollPosition.value,
+    behavior: 'instant',
   })
 }
 </script>
@@ -51,15 +42,12 @@ async function closeProject() {
 
     <main class="relative min-h-screen lg:ml-110">
 
-      <!-- Original Content -->
-      <div
-        v-show="!selectedProject"
-        class="min-h-screen"
-      >
+      <!-- Original Content: stays visible underneath -->
+      <div class="min-h-screen">
         <Content @select-project="openProject" />
       </div>
 
-      <!-- Project Detail Page -->
+      <!-- Project Detail: slides over original content -->
       <Transition name="project-slide">
         <div
           v-if="selectedProject"
