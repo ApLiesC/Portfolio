@@ -27,7 +27,7 @@ async function backToProjects() {
 </script>
 
 <template>
-  <div class="min-h-screen p-10 md:p-20 text-slate-300">
+  <div class="min-h-screen p-10 md:p-20 text-slate-300 bg-[#111111]">
 
     <button
       @click="backToProjects"

@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { ref, nextTick } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 
 import Sidebar from './components/Sidebar.vue'
 import Content from './components/Content.vue'
@@ -10,9 +10,27 @@ import GrainBackground from './assets/GrainBackground.vue'
 import type { Project } from './data/projects'
 
 const selectedProject = ref<Project | null>(null)
+const hoveredProject = ref<Project | null>(null)
+
 const contentScrollPosition = ref(0)
 
+const activeProject = computed(() =>
+  selectedProject.value || hoveredProject.value
+)
+
+function previewProject(project: Project) {
+  if (selectedProject.value) return
+
+  hoveredProject.value = project
+}
+
+function clearPreview() {
+  hoveredProject.value = null
+}
+
 function openProject(project: Project) {
+  hoveredProject.value = null
+
   contentScrollPosition.value = window.scrollY
   selectedProject.value = project
 
@@ -21,6 +39,8 @@ function openProject(project: Project) {
 
 async function closeProject() {
   selectedProject.value = null
+  hoveredProject.value = null
+
   document.body.style.overflow = ''
 
   await nextTick()
@@ -42,21 +62,31 @@ async function closeProject() {
 
     <main class="relative min-h-screen lg:ml-110">
 
-      <!-- Original Content: stays visible underneath -->
+      <!-- Original Content -->
       <div class="min-h-screen">
-        <Content @select-project="openProject" />
+        <Content
+          @select-project="openProject"
+          @preview-project="previewProject"
+          @clear-preview="clearPreview"
+        />
       </div>
 
-      <!-- Project Detail: slides over original content -->
+
+      <!-- Project Detail / Hover Preview -->
       <Transition name="project-slide">
         <div
-          v-if="selectedProject"
-          class="fixed inset-y-0 right-0 left-0 z-40
-                 overflow-y-auto bg-[#0a0a0a]
-                 lg:left-110"
+          v-if="activeProject"
+          :key="activeProject.title"
+          class="project-panel fixed inset-y-0 right-0 left-0 z-40
+                overflow-y-auto bg-[#111111]
+                lg:left-110"
+          :class="{
+            'project-panel-preview': !selectedProject,
+            'project-panel-open': !!selectedProject
+          }"
         >
           <ProjectDetail
-            :project="selectedProject"
+            :project="activeProject"
             @close="closeProject"
           />
         </div>
@@ -70,21 +100,38 @@ async function closeProject() {
 </template>
 
 <style>
-.project-slide-enter-active {
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+.project-panel {
+  transform: translateX(100%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hover preview */
+.project-panel-preview {
+  transform: translateX(calc(100% - 150px));
+  pointer-events: none;
+}
+
+/* Fully opened */
+.project-panel-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Initial appearance */
+.project-slide-enter-active {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-slide-enter-from {
+  transform: translateX(100%);
+}
+
+/* Closing */
 .project-slide-leave-active {
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1);
 }
 
-.project-slide-enter-from,
 .project-slide-leave-to {
   transform: translateX(100%);
-}
-
-.project-slide-enter-to,
-.project-slide-leave-from {
-  transform: translateX(0);
 }
 </style>

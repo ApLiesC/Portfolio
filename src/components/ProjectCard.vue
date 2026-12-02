@@ -12,6 +12,8 @@ defineProps<{
 
 const emit = defineEmits<{
   select: []
+  'preview-enter': []
+  'preview-leave': []
 }>()
 </script>
 
@@ -20,6 +22,8 @@ const emit = defineEmits<{
     type="button"
     :disabled="!component"
     @click="component && emit('select')"
+    @mouseenter="component && emit('preview-enter')"
+    @mouseleave="component && emit('preview-leave')"
     :class="[
       'group relative block w-full rounded-2xl px-4 py-6 text-left',
       'transition-all duration-300 ease-out',
@@ -33,7 +37,7 @@ const emit = defineEmits<{
     <!-- Animated Arrow: Only for projects with detail pages -->
     <div
       v-if="component"
-      class="absolute right-6 top-8 -rotate-45
+      class="absolute right-6 top-8 z-10 -rotate-45
              text-[#E76F51] opacity-60
              transition-all duration-300 ease-out
              group-hover:translate-x-1.5
@@ -54,11 +58,11 @@ const emit = defineEmits<{
 
     <!-- Main Content -->
     <div
-      class="grid grid-cols-1 gap-5
+      class="relative z-10 grid grid-cols-1 gap-5
              md:grid-cols-[2fr_3fr] md:gap-10
              lg:gap-16"
     >
-      <!-- Left: Project Name, Date & Technologies -->
+    <!-- Left: Project Name, Date & Technologies -->
       <div>
         <h4
           :class="[

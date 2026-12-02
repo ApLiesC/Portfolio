@@ -7,16 +7,27 @@ import type { Project } from '../data/projects'
 
 const emit = defineEmits<{
   selectProject: [project: Project]
+  previewProject: [project: Project]
+  clearPreview: []
 }>()
 </script>
 
 <template>
   <div class="min-h-screen text-slate-300 p-20">
     <div class="max-w-6xl">
+
       <About />
+
       <TechStack />
-      <ProjectsGrid @select-project="emit('selectProject', $event)" />
+
+      <ProjectsGrid
+        @select-project="emit('selectProject', $event)"
+        @preview-project="emit('previewProject', $event)"
+        @clear-preview="emit('clearPreview')"
+      />
+
       <Education />
+
     </div>
   </div>
 </template>
