@@ -1,35 +1,48 @@
-
 export interface Project {
   title: string;
   description: string;
   tech: string[];
   date?: string;
   link?: string;
+  component?: string;
 }
 
 export const projects: Project[] = [
   {
     title: "Large Spotted Civet Monitoring System",
-    date: "Sept 2026 – Nov 2026", // Update to actual period
+    date: "Sept 2026 – Nov 2026",
     description:
       "A computer vision-based monitoring system for Chiang Mai Zoo to track the activity and behavior of endangered large-spotted civets using CCTV footage.",
     tech: ["Python", "YOLO11n", "OpenCV"],
-    link: "https://github.com/ApLiesC",
-  },
-  {
-    title: "The Social Anti-Fake News System",
-    date: "Aug 2025 – Oct 2025", // Update to actual period
-    description:
-      "A community-driven news platform that helps readers judge whether articles are true or false through user voting and discussion.",
-    tech: ["Vue.js", "Spring Boot (Java)", "PostgresSQL"],
-    link: "https://github.com/ApLiesC",
+    link: "",
+    component: "CivetProject",
   },
   {
     title: "Personal Portfolio",
     date: "Jan 2026 – Present",
     description:
-      "I built this portfolio to document my journey as a developer, highlight my skills and projects, and share how I turn ideas into real, working solutions.",
+      "A personal portfolio designed to showcase my projects, highlight my skills, and share how I explore and bring ideas to life.",
     tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite"],
-    link: "https://github.com/ApLiesC",
+    link: "",
+    
   },
+    {
+    title: "NYC Taxi Trip Duration Prediction",
+    date: "Sept 2025 – Oct 2025",
+    description:
+      "A machine learning project that predicts taxi trip durations in New York City using trip data and two models: a self-developed Simple Neural Network and LightGBM.",
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "LightGBM"],
+    link: "",
+    
+  },
+  {
+    title: "The Social Anti-Fake News System",
+    date: "Aug 2025 – Oct 2025",
+    description:
+      "A community-driven news platform that helps readers judge whether articles are true or false through user voting and discussion.",
+    tech: ["Vue.js", "Spring Boot (Java)", "PostgreSQL"],
+    link: "",
+    
+  },
+
 ];
