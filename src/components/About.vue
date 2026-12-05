@@ -9,7 +9,7 @@
     </h3>
 
     <div
-      class="max-w-2xl space-y-6 text-lg leading-relaxed text-slate-300
+      class="max-w-3xl space-y-6 text-lg leading-relaxed text-slate-300
              min-[810px]:text-xl"
     >
       <p>
@@ -18,10 +18,10 @@
       </p>
 
       <p>
-        I focus on understanding problems, designing solutions, and bringing
-        them to life through code. Working across both design and development
-        allows me to take an idea from its early stages through to a working
-        product.
+        I focus on understanding problems and exploring different approaches
+        to solving them. With experience in both design and development, I
+        enjoy working through each stage, from shaping an idea to building a
+        functional product.
       </p>
 
       <p>

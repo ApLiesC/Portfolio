@@ -91,7 +91,7 @@ async function handleSidebarClick() {
       </h1>
 
       <h2 class="text-3xl text-slate-400 font-medium tracking-tight pt-4">
-        Full Stack Web Developer
+        Software Engineer
       </h2>
 
       <p class="text-3xl text-slate-600 font-medium leading-relaxed pt-2">

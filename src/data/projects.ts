@@ -21,7 +21,7 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     date: "Jan 2026 – Present",
     description:
-      "A personal portfolio designed to showcase my projects, highlight my skills, and share how I explore and bring ideas to life.",
+      "A personal portfolio showcasing my software projects, skills, and experience in software development.",
     tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite"],
     link: "",
     
