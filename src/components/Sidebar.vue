@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick } from 'vue'
 import { socials } from '../data/socials'
-import LannaPixelBackground from '../assets/LannaPixelBackground.vue'
+import AsciiKoiPond from './AsciiKoiPond.vue'
 
 const props = defineProps<{
   detailOpen: boolean
@@ -83,7 +83,12 @@ async function handleSidebarClick() {
     @click="handleSidebarClick"
     class="lg:fixed lg:w-110 h-screen p-10 flex flex-col justify-between border-r-2 border-[#1a1a1a] relative overflow-hidden"
   >
-    <LannaPixelBackground />
+    <AsciiKoiPond
+      class="absolute inset-0 z-0 h-full w-full"
+      :dim="0.60"
+      :font-size="9"
+      :fps="24"
+    />
 
     <div class="relative z-10 mb-10">
       <h1 class="text-5xl text-slate-100 font-bold tracking-tight leading-[1.2]">
