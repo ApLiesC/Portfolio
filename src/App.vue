@@ -78,8 +78,9 @@ async function closeProject() {
           v-if="activeProject"
           :key="activeProject.title"
           class="project-panel fixed inset-y-0 right-0 left-0 z-40
-                overflow-y-auto bg-[#111111]
+                overflow-y-auto overscroll-y-contain bg-[#111111]
                 lg:left-110"
+          data-lenis-prevent
           :class="{
             'project-panel-preview': !selectedProject,
             'project-panel-open': !!selectedProject

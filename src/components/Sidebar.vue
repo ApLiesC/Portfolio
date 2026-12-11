@@ -2,6 +2,7 @@
 import { nextTick } from 'vue'
 import { socials } from '../data/socials'
 import AsciiKoiPond from './AsciiKoiPond.vue'
+import LannaPixelBackground from '../assets/LannaPixelBackground.vue'
 
 const props = defineProps<{
   detailOpen: boolean
@@ -54,7 +55,11 @@ async function scrollToSection(section: string) {
 
     if (!element) return
 
-    const top = element.getBoundingClientRect().top + window.scrollY
+    const offset = 40
+    const top =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      offset
 
     animateScrollTo(top)
   })
@@ -85,33 +90,34 @@ async function handleSidebarClick() {
   >
     <AsciiKoiPond
       class="absolute inset-0 z-0 h-full w-full"
-      :dim="0.60"
-      :font-size="9"
+      :dim="0.75"
+      :font-size="10"
       :fps="24"
     />
+    <LannaPixelBackground />
 
     <div class="relative z-10 mb-10">
-      <h1 class="text-5xl text-slate-100 font-bold tracking-tight leading-[1.2]">
+      <h1 class="text-5xl text-white font-bold tracking-tight leading-[1.1]">
         Apisit Liesmann
       </h1>
 
-      <h2 class="text-3xl text-slate-400 font-medium tracking-tight pt-4">
+      <h2 class="text-3xl text-slate-200 font-medium tracking-tight pt-5">
         Software Engineer
       </h2>
 
-      <p class="text-3xl text-slate-600 font-medium leading-relaxed pt-2">
+      <p class="text-xl text-slate-400 font-medium tracking-wide pt-2">
         Thailand
       </p>
     </div>
 
     <nav class="relative z-10 grow flex items-center">
-      <div class="space-y-4 w-full">
+      <div class="w-full max-w-70">
         <button
           v-for="link in links"
           :key="link.id"
           type="button"
           @click.stop="navigateToSection(link.id)"
-          class="block w-full text-left text-2xl font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-100 transition-colors"
+          class="block w-full py-4 px-4 text-left text-2xl font-bold uppercase tracking-[0.2em] text-slate-300 hover:text-[#1a1a1a] hover:bg-[#D6D6D0] transition-colors duration-100 ease-out"
         >
           {{ link.label }}
         </button>
