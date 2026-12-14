@@ -18,14 +18,14 @@ const emit = defineEmits<{
 
       <About />
 
-      <TechStack />
-
       <ProjectsGrid
         @select-project="emit('selectProject', $event)"
         @preview-project="emit('previewProject', $event)"
         @clear-preview="emit('clearPreview')"
       />
 
+      <TechStack />
+      
       <Education />
 
     </div>

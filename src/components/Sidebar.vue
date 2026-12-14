@@ -14,8 +14,8 @@ const emit = defineEmits<{
 
 const links = [
   { label: 'About', id: 'about' },
-  { label: 'Tech Stack', id: 'techstack' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Tech Stack', id: 'techstack' },
   { label: 'Education', id: 'education' },
 ]
 
@@ -90,7 +90,7 @@ async function handleSidebarClick() {
   >
     <AsciiKoiPond
       class="absolute inset-0 z-0 h-full w-full"
-      :dim="0.75"
+      :dim="0.65"
       :font-size="10"
       :fps="24"
     />

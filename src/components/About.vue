@@ -29,6 +29,20 @@
         learned, gain practical experience, and contribute alongside
         experienced developers.
       </p>
+
+
+      <div class="flex flex-wrap items-center gap-x-3 text-lg leading-relaxed min-[810px]:text-xl">
+        <span class="font-semibold text-emerald-400">
+          Internship availability
+        </span>
+
+        <span class="h-5 w-px bg-slate-600"></span>
+
+        <span class="font-semibold text-slate-200">
+          February – May 2027 (4 months)
+        </span>
+      </div>
+
     </div>
   </section>
 </template>
