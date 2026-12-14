@@ -4,11 +4,15 @@
   html {
     scroll-behavior: auto;
     scrollbar-width: none;
+    overscroll-behavior: none;
+    background-color: #0a0a0a;
   }
 
   body {
-    overscroll-behavior-y: none;
+    min-height: 100%;
+    overscroll-behavior: none;
     scrollbar-width: none;
+    background-color: #0a0a0a;
   }
 
   /* Chrome, Safari, Edge */
