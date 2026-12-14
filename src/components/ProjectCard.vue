@@ -7,26 +7,37 @@ defineProps<{
   date?: string;
   link?: string;
   image?: string;
-}>();
+  component?: string;
+}>()
+
+const emit = defineEmits<{
+  select: []
+  'preview-enter': []
+  'preview-leave': []
+}>()
 </script>
 
 <template>
-  <component
-    :is="link ? 'a' : 'div'"
-    :href="link || undefined"
-    :target="link ? '_blank' : undefined"
-    :rel="link ? 'noreferrer' : undefined"
-    class="group relative block w-full rounded-2xl px-4 py-6
-           transition-all duration-300 ease-out
-           hover:translate-x-1.5 hover:-translate-y-1
-           hover:bg-white/[0.035]
-           hover:shadow-[0_12px_35px_rgba(0,0,0,0.18)]
-           min-[810px]:px-6 min-[810px]:py-8"
+  <button
+    type="button"
+    :disabled="!component"
+    @click="component && emit('select')"
+    @mouseenter="component && emit('preview-enter')"
+    @mouseleave="component && emit('preview-leave')"
+    :class="[
+      'group relative block w-full rounded-2xl px-4 py-6 text-left',
+      'transition-all duration-300 ease-out',
+      'min-[810px]:px-6 min-[810px]:py-8',
+
+      component
+        ? 'cursor-pointer hover:translate-x-1.5 hover:-translate-y-1 hover:bg-white/[0.035] hover:shadow-[0_12px_35px_rgba(0,0,0,0.18)]'
+        : 'cursor-default hover:bg-white/[0.015]'
+    ]"
   >
-    <!-- Animated Arrow -->
+    <!-- Animated Arrow: Only for projects with detail pages -->
     <div
-      v-if="link"
-      class="absolute right-6 top-8 -rotate-45
+      v-if="component"
+      class="absolute right-6 top-8 z-10 -rotate-45
              text-[#E76F51] opacity-60
              transition-all duration-300 ease-out
              group-hover:translate-x-1.5
@@ -47,16 +58,19 @@ defineProps<{
 
     <!-- Main Content -->
     <div
-      class="grid grid-cols-1 gap-5
+      class="relative z-10 grid grid-cols-1 gap-5
              md:grid-cols-[2fr_3fr] md:gap-10
              lg:gap-16"
     >
-      <!-- Left: Project Name, Date & Technologies -->
+    <!-- Left: Project Name, Date & Technologies -->
       <div>
         <h4
-          class="text-3xl font-bold tracking-tight text-slate-100
-                 transition-colors duration-300
-                 group-hover:text-[#E76F51]"
+          :class="[
+            'text-3xl font-bold tracking-tight transition-colors duration-300',
+            component
+              ? 'text-slate-100 group-hover:text-[#E76F51]'
+              : 'text-slate-300'
+          ]"
         >
           {{ title }}
         </h4>
@@ -65,9 +79,7 @@ defineProps<{
         <p
           v-if="tech.length"
           class="mt-3 text-lg font-medium tracking-tight
-                 leading-relaxed text-slate-300
-                 transition-colors duration-300
-                 group-hover:text-slate-200"
+                 leading-relaxed text-slate-300"
         >
           {{ tech.join(' · ') }}
         </p>
@@ -94,20 +106,5 @@ defineProps<{
         </p>
       </div>
     </div>
-
-    <!-- Optional Project Image -->
-    <div
-      v-if="image"
-      class="mt-8 w-full overflow-hidden rounded-lg"
-    >
-      <img
-        :src="image"
-        :alt="title"
-        class="max-h-96 w-full object-cover
-               grayscale transition-all duration-500 ease-out
-               group-hover:grayscale-0
-               group-hover:scale-[1.02]"
-      />
-    </div>
-  </component>
+  </button>
 </template>

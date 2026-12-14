@@ -1,8 +1,8 @@
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-const canvas = ref(null)
+const canvas = ref<HTMLCanvasElement | null>(null)
 
 // Naga pixel settings
 const SIZE = 4.5
@@ -25,17 +25,17 @@ const ab = Math.abs
 
 // Motifs: 0 = empty, 1 = dim, 2 = bright
 
-function wave(lx, ly) {
+function wave(lx: number, ly: number): number {
   const y = Math.round(2 + 2 * Math.sin(lx * Math.PI / 4))
   return ly === y ? 2 : ly === 4 - y ? 1 : 0
 }
 
-function chev(lx, ly) {
+function chev(lx: number, ly: number): number {
   const y = ab(lx - 4)
   return ly === y ? 2 : ly === 4 - y ? 1 : 0
 }
 
-function boxEye(m, ly) {
+function boxEye(m: number, ly: number): number {
   if (m > 8) return 0
 
   const c = Math.max(ab(m - 4), ab(ly - 4))
@@ -44,7 +44,7 @@ function boxEye(m, ly) {
     c === 2 || c === 0 ? 2 : 0
 }
 
-function ros(m, ly) {
+function ros(m: number, ly: number): number {
   if (m > 10) return 0
 
   const ax = ab(m - 5)
@@ -64,7 +64,7 @@ function ros(m, ly) {
   return 0
 }
 
-function plus(m, ly) {
+function plus(m: number, ly: number): number {
   if (m > 10) return 0
 
   const ax = ab(m - 5)
@@ -83,7 +83,9 @@ function plus(m, ly) {
 
 // Motif combinations
 
-function alt(A, B) {
+type Motif = (lx: number, ly: number) => number
+
+function alt(A: Motif, B: Motif): Motif {
   return (lx, ly) => {
     return lx < 12
       ? A(lx, ly)
@@ -92,10 +94,12 @@ function alt(A, B) {
 }
 
 // Empty spacer
-const G = [1, 1, () => 0]
+const G = [1, 1, () => 0] as const
+
+type Band = readonly [number, number, Motif]
 
 // Naga bands, listed bottom → top
-const bands = [
+const bands: Band[] = [
   [5, 8, wave],
   G,
   [11, 24, alt(ros, plus)],
@@ -108,11 +112,9 @@ const bands = [
   G
 ]
 
-const TOTAL = bands.reduce((n, b) => n + b[0], 0)
-
 // Deterministic pixel distribution
 
-function hash(c, r) {
+function hash(c: number, r: number): number {
   let h = Math.imul(
     c * 374761393 + r * 668265263,
     1274126177
@@ -125,7 +127,7 @@ function hash(c, r) {
 
 // Canvas rendering
 
-function draw() {
+function draw(): void {
   const el = canvas.value
   if (!el) return
 
@@ -142,7 +144,7 @@ function draw() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, w, h)
 
-  // Restrict pattern to bottom 25% of container
+  // Restrict pattern to bottom 30% of container
   const patternHeight = Math.min(h * MAX_HEIGHT, h)
 
   const R = Math.floor(patternHeight / PITCH)
@@ -151,12 +153,12 @@ function draw() {
   if (R <= 1 || cols === 0) return
 
   // Repeat bands until the available height is filled
-  const rows = []
+  const rows: Array<{ band: Band; ly: number }> = []
 
   while (rows.length < R) {
     for (const band of bands) {
       for (let j = 0; j < band[0]; j++) {
-        rows.push([band, j])
+        rows.push({ band, ly: j })
       }
     }
   }
@@ -172,7 +174,10 @@ function draw() {
       Math.pow(1 - t, 1.15) * 1.8
     )
 
-    const [band, ly] = rows[r]
+    const row = rows[r]
+    if (!row) continue
+
+    const { band, ly } = row
 
     for (let c = 0; c < cols; c++) {
       const tone = band[2](c % band[1], ly)
@@ -184,7 +189,7 @@ function draw() {
         ((c + r) & 1 ? 6 : 0)
       ) * fade
 
-      // Purple Naga pattern
+      // Gray Naga pattern
       const alpha = Math.min(1, val / 90) * OPACITY
 
       ctx.fillStyle = `rgba(
@@ -206,7 +211,7 @@ function draw() {
 
 // Lifecycle
 
-let resizeObserver
+let resizeObserver: ResizeObserver | null = null
 
 onMounted(() => {
   draw()
@@ -220,6 +225,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
+  resizeObserver = null
 })
 </script>
 
