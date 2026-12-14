@@ -38,7 +38,7 @@ const emit = defineEmits<{
     <div
       v-if="component"
       class="absolute right-6 top-8 z-10 -rotate-45
-             text-[#E76F51] opacity-60
+             text-[#d14b51] opacity-60
              transition-all duration-300 ease-out
              group-hover:translate-x-1.5
              group-hover:-translate-y-1.5
@@ -68,7 +68,7 @@ const emit = defineEmits<{
           :class="[
             'text-3xl font-bold tracking-tight transition-colors duration-300',
             component
-              ? 'text-slate-100 group-hover:text-[#E76F51]'
+              ? 'text-slate-100 group-hover:text-[#d14b51]'
               : 'text-slate-300'
           ]"
         >

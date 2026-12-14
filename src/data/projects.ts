@@ -8,6 +8,15 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+    title: "Medical Professionalism Simulation Platform (MedPro)",
+    date: "Dec 2026 – Jan 2027 (Expected)",
+    description:
+      "Developing a scenario-based learning platform for the Faculty of Medicine, Chiang Mai University, to teach medical professionalism through realistic clinical scenarios, decision-making exercises, and expert feedback.",
+    tech: [""],
+    link: "",
+    
+  },
   {
     title: "Large Spotted Civet Monitoring System",
     date: "Sept 2026 – Nov 2026",
@@ -16,15 +25,6 @@ export const projects: Project[] = [
     tech: ["Python", "YOLO11n", "OpenCV"],
     link: "",
     component: "CivetProject",
-  },
-  {
-    title: "Personal Portfolio",
-    date: "Jan 2026 – Present",
-    description:
-      "A personal portfolio showcasing my software projects, skills, and experience in software development.",
-    tech: ["Vue 3", "TypeScript", "Tailwind CSS", "Vite"],
-    link: "",
-    
   },
     {
     title: "NYC Taxi Trip Duration Prediction",

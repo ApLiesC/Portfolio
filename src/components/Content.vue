@@ -13,7 +13,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="min-h-screen text-slate-300 p-20">
+  <div class="min-h-screen text-slate-300 px-5 py-12 sm:px-8 sm:py-16 md:px-12 md:py-20 lg:p-20">
     <div class="max-w-6xl">
 
       <About />

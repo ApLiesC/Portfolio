@@ -53,7 +53,7 @@ async function closeProject() {
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden">
+  <div class="relative min-h-screen bg-[#0a0a0a] overflow-x-clip">
 
     <Sidebar
       :detail-open="!!selectedProject"
@@ -71,13 +71,12 @@ async function closeProject() {
         />
       </div>
 
-
       <!-- Project Detail / Hover Preview -->
       <Transition name="project-slide">
         <div
           v-if="activeProject"
           :key="activeProject.title"
-          class="project-panel fixed inset-y-0 right-0 left-0 z-40
+          class="project-panel fixed inset-0 z-40
                 overflow-y-auto overscroll-y-contain bg-[#111111]
                 lg:left-110"
           data-lenis-prevent
