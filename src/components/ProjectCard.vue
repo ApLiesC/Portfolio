@@ -31,7 +31,7 @@ const emit = defineEmits<{
 
       component
         ? 'cursor-pointer hover:translate-x-1.5 hover:-translate-y-1 hover:bg-white/[0.035] hover:shadow-[0_12px_35px_rgba(0,0,0,0.18)]'
-        : 'cursor-default hover:bg-white/[0.015]'
+        : 'cursor-default hover:bg-white/1.5'
     ]"
   >
     <!-- Animated Arrow: Only for projects with detail pages -->
@@ -59,10 +59,10 @@ const emit = defineEmits<{
     <!-- Main Content -->
     <div
       class="relative z-10 grid grid-cols-1 gap-5
-             md:grid-cols-[2fr_3fr] md:gap-10
-             lg:gap-16"
+            md:grid-cols-[2fr_3.3fr] md:gap-10
+            lg:gap-16"
     >
-    <!-- Left: Project Name, Date & Technologies -->
+      <!-- Left: Project Name & Date -->
       <div>
         <h4
           :class="[
@@ -75,34 +75,34 @@ const emit = defineEmits<{
           {{ title }}
         </h4>
 
-        <!-- Technologies -->
-        <p
-          v-if="tech.length"
-          class="mt-3 text-lg font-medium tracking-tight
-                 leading-relaxed text-slate-300"
-        >
-          {{ tech.join(' · ') }}
-        </p>
-
         <!-- Project Date -->
         <p
           v-if="date"
           class="mt-3 text-sm font-medium uppercase
-                 tracking-wider text-slate-500"
+                tracking-wider text-slate-400"
         >
           {{ date }}
         </p>
       </div>
 
-      <!-- Right: Description -->
-      <div class="md:pr-8">
+      <!-- Right: Description & Technologies -->
+      <div class="md:pr-0">
+        <!-- Description -->
         <p
-          class="text-base leading-relaxed text-slate-400
-                 transition-colors duration-300
-                 group-hover:text-slate-300
-                 lg:text-lg"
+          class="text-lg leading-relaxed text-slate-200
+                transition-colors duration-300
+                group-hover:text-white"
         >
           {{ description }}
+        </p>
+
+        <!-- Technologies -->
+        <p
+          v-if="tech.length"
+          class="mt-4 text-base font-medium leading-relaxed
+                tracking-tight text-slate-400"
+        >
+          {{ tech.join(' · ') }}
         </p>
       </div>
     </div>
