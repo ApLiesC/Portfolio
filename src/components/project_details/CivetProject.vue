@@ -29,19 +29,59 @@ async function backToProjects() {
 <template>
   <div class="w-full bg-[#111111]">
 
+    <!-- Sticky Top Navigation -->
+    <div class="sticky top-0 z-100 h-0 w-full">
+
+      <!-- Fade Background -->
+      <div
+        class="absolute inset-x-0 top-0 h-52
+              bg-linear-to-b
+              from-[#111111] via-[#111111]/75 to-transparent
+              backdrop-blur-md
+              pointer-events-none
+              mask-[linear-gradient(to_bottom,black_0%,black_25%,transparent_100%)]"
+      ></div>
+
+      <!-- Back Button -->
+      <div class="relative px-10 pt-8 md:px-20 md:pt-10 lg:px-28">
+      <button
+        @click="backToProjects"
+        class="group inline-flex items-center gap-2.5
+              rounded-full border border-white/15
+              bg-white/[0.08] px-5 py-3
+              text-white shadow-lg shadow-black/20
+              backdrop-blur-xl
+              transition-all duration-300
+              hover:border-white/30
+              hover:bg-white/[0.14]
+              hover:shadow-[0_0_18px_rgba(209,75,81,0.12)]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5 transition-transform duration-300
+                group-hover:rotate-90"
+        >
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+        </svg>
+
+        <span class="text-sm font-semibold tracking-wide">
+          Close
+        </span>
+      </button>
+      </div>
+    </div>
+
     <!-- Hero Section -->
     <section
       class="relative min-h-screen w-full bg-[#191919] flex items-end p-10 md:p-20 lg:p-28"
     >
-      <button
-        @click="backToProjects"
-        class="absolute top-10 left-10 md:top-20 md:left-20 lg:top-28 lg:left-28 flex items-center gap-3 text-slate-400 hover:text-white transition-colors"
-      >
-        <span class="text-xl">←</span>
-        <span class="uppercase tracking-widest text-sm font-bold">
-          Back to Projects
-        </span>
-      </button>
+
 
       <h1
         class="text-6xl md:text-8xl lg:text-[128px] font-bold text-white leading-[1.1] tracking-tight"
