@@ -7,8 +7,6 @@ import type { Project } from '../data/projects'
 
 const emit = defineEmits<{
   selectProject: [project: Project]
-  previewProject: [project: Project]
-  clearPreview: []
 }>()
 </script>
 
@@ -20,12 +18,10 @@ const emit = defineEmits<{
 
       <ProjectsGrid
         @select-project="emit('selectProject', $event)"
-        @preview-project="emit('previewProject', $event)"
-        @clear-preview="emit('clearPreview')"
       />
 
       <TechStack />
-      
+
       <Education />
 
     </div>

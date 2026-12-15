@@ -12,8 +12,6 @@ defineProps<{
 
 const emit = defineEmits<{
   select: []
-  'preview-enter': []
-  'preview-leave': []
 }>()
 </script>
 
@@ -22,8 +20,6 @@ const emit = defineEmits<{
     type="button"
     :disabled="!component"
     @click="component && emit('select')"
-    @mouseenter="component && emit('preview-enter')"
-    @mouseleave="component && emit('preview-leave')"
     :class="[
       'group relative block w-full rounded-2xl px-4 py-6 text-left',
       'transition-all duration-300 ease-out',
