@@ -26,7 +26,7 @@ const face =
   'gutter col-start-1 row-start-1 grid grid-cols-1 content-center items-start gap-y-2 py-4 ' +
   'md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-6 ' +
   'flip:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_2rem] flip:gap-x-10 ' +
-  'transition-[translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform'
+  'transition-[translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform'
 
 const titleClass = 'type-title min-w-0 text-balance wrap-break-word'
 
@@ -60,7 +60,7 @@ const metaClass = 'font-body text-[15px] font-medium leading-normal xl:text-base
       <span
         aria-hidden="true"
         :class="face"
-        class="hidden! translate-y-full bg-ivory text-ink flip:grid! flip-active:translate-y-0 *:translate-y-5 *:transition-[translate] *:duration-900 *:ease-[cubic-bezier(0.22,1,0.36,1)] flip-active:*:translate-y-0"
+        class="hidden! translate-y-full bg-ivory text-ink flip:grid! flip-active:translate-y-0 *:translate-y-5 *:transition-[translate] *:duration-500 *:ease-[cubic-bezier(0.22,1,0.36,1)] flip-active:*:translate-y-0"
       >
         <span :class="titleClass" class="self-end">{{ shortTitle || title }}</span>
         <span :class="metaClass" class="col-start-1 row-start-2 text-black/70">{{ date }}</span>
