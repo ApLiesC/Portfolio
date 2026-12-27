@@ -5,29 +5,45 @@
   --font-display: "Anton", "Oswald", Impact, sans-serif;
   --font-body: "Figtree", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-ivory: #eeefea;
+  --color-ink: #0a0a0a;
 }
 
 /* The flip only runs on wide screens with a real pointer */
 @custom-variant flip (@media (hover: hover) and (min-width: 1024px));
 
+/* Shared row title (Education and ProjectCard) */
+@utility type-title {
+  @apply font-display text-[clamp(1.75rem,2.8vw,3.5rem)] leading-[1.15] tracking-[0.015em] [word-spacing:0.08em] uppercase;
+}
+
+@utility type-body {
+  @apply font-body text-[clamp(1rem,1.15vw,1.25rem)] leading-normal text-pretty;
+}
+
+/* Shared horizontal page padding */
+@utility gutter {
+  @apply px-4 md:px-6;
+}
+
 @layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    background-color: var(--color-ink);
+  }
+
   html {
     scroll-behavior: auto;
-    scrollbar-width: none;
-    overscroll-behavior: none;
-    background-color: #0a0a0a;
   }
 
   body {
     min-height: 100%;
-    overscroll-behavior: none;
-    scrollbar-width: none;
-    background-color: #0a0a0a;
   }
 
   /* Chrome, Safari, Edge */
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
   *::-webkit-scrollbar {
     display: none;
     width: 0;
