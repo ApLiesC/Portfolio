@@ -8,10 +8,25 @@
 
   --color-ivory: #eeefea;
   --color-ink: #0a0a0a;
+
+  --text-copy: clamp(1rem, 1.15vw, 1.25rem);
 }
 
 /* The flip only runs on wide screens with a real pointer */
 @custom-variant flip (@media (hover: hover) and (min-width: 1024px));
+
+/* Flip layout while the parent .group is hovered or keyboard-focused */
+@custom-variant flip-active {
+  @media (hover: hover) and (min-width: 1024px) {
+    &:is(:where(.group):hover *, :where(.group):focus-visible *) {
+      @slot;
+    }
+  }
+}
+
+@utility type-heading {
+  @apply font-display text-[clamp(4rem,11vw,12rem)] leading-none uppercase;
+}
 
 /* Shared row title (Education and ProjectCard) */
 @utility type-title {
@@ -19,7 +34,17 @@
 }
 
 @utility type-body {
-  @apply font-body text-[clamp(1rem,1.15vw,1.25rem)] leading-normal text-pretty;
+  @apply font-body text-copy leading-normal text-pretty;
+}
+
+/* Shared section spacing and color */
+@utility page-section {
+  @apply mb-40 text-ivory;
+}
+
+/* Shared section wrapper */
+@utility page-section {
+  @apply mb-40 text-ivory;
 }
 
 /* Shared horizontal page padding */

@@ -3,8 +3,8 @@ import { educationData } from '../data/education'
 </script>
 
 <template>
-  <section id="education" class="mb-40 text-ivory">
-    <h3 class="gutter font-display text-[clamp(5rem,14vw,15rem)] leading-none uppercase">
+  <section id="education" class="page-section">
+    <h3 class="type-heading gutter">
       Education
     </h3>
 
@@ -36,10 +36,7 @@ import { educationData } from '../data/education'
               {{ edu.faculty }}
             </p>
 
-            <p
-              v-if="edu.duration || edu.location"
-              class="type-body mt-2 text-ivory/55"
-            >
+            <p v-if="edu.duration || edu.location" class="type-body mt-2 text-ivory/55">
               {{ [edu.duration, edu.location].filter(Boolean).join(' · ') }}
             </p>
           </div>
