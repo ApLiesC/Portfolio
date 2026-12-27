@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-display: "Anton", "Oswald", Impact, sans-serif;
-  --font-body: "Figtree", system-ui, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
 
   --color-ivory: #eeefea;
