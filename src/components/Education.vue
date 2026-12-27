@@ -32,13 +32,13 @@ import { educationData } from '../data/education'
               {{ edu.degree }}
             </p>
 
-            <p v-if="edu.faculty" class="type-body mt-1 text-ivory/60">
+            <p v-if="edu.faculty" class="type-body mt-2 text-ivory/60">
               {{ edu.faculty }}
             </p>
 
             <p
               v-if="edu.duration || edu.location"
-              class="mt-3 font-body text-[clamp(0.9rem,1vw,1.05rem)] leading-normal text-ivory/55"
+              class="type-body mt-2 text-ivory/55"
             >
               {{ [edu.duration, edu.location].filter(Boolean).join(' · ') }}
             </p>
