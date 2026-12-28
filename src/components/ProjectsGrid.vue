@@ -5,7 +5,7 @@ import ProjectCard from './ProjectCard.vue'
 type Project = (typeof projects)[number]
 
 const emit = defineEmits<{
-  'select-project': [project: Project]
+  //'select-project': [project: Project]
   'preview-project': [project: Project]
   'clear-preview': []
 }>()
@@ -31,9 +31,11 @@ const emit = defineEmits<{
 
     <ul class="mt-12 md:mt-20">
       <li v-for="project in projects" :key="project.title" class="border-b border-white/20">
+        <!-- Add back to ProjectCard when details are ready:
+          @select="project.component && emit('select-project', project)" -->
         <ProjectCard
           v-bind="project"
-          @select="project.component && emit('select-project', project)"
+          
           @preview-enter="project.component && emit('preview-project', project)"
           @preview-leave="emit('clear-preview')"
         />

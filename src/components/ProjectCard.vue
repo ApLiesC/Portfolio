@@ -13,7 +13,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  select: []
+// select: []
   'preview-enter': []
   'preview-leave': []
 }>()
@@ -35,12 +35,16 @@ const metaClass = 'font-body text-[15px] font-medium leading-normal xl:text-base
 </script>
 
 <template>
+  <!--  Use this when details are ready.
   <button
     type="button"
     :aria-disabled="!component"
     class="group block w-full overflow-hidden text-left outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-[#d14b51]"
     :class="component ? 'cursor-pointer' : 'cursor-default'"
     @click="component && emit('select')"
+  -->
+  <div
+    class="group block w-full overflow-hidden text-left cursor-default"
     @mouseenter="emit('preview-enter')"
     @mouseleave="emit('preview-leave')"
   >
@@ -66,12 +70,34 @@ const metaClass = 'font-body text-[15px] font-medium leading-normal xl:text-base
         <span :class="metaClass" class="col-start-1 row-start-2 text-black/70">{{ date }}</span>
         <span class="type-body col-start-2 row-start-1 max-w-[65ch]">{{ description }}</span>
         <span :class="metaClass" class="col-start-2 row-start-2 text-black/70">{{ techList }}</span>
-        <span class="col-start-3 row-span-2 row-start-1 self-center">
-          <svg v-if="component" viewBox="0 0 100 100" fill="currentColor" class="w-full">
+
+        <!-- Use later: arrow when there are details, "Details soon" when there aren't
+        <span
+          v-if="component"
+          class="col-start-3 row-span-2 row-start-1 self-center"
+        >
+          <svg viewBox="0 0 100 100" fill="currentColor" class="w-full">
             <path d="M45 0 61 16 38 39H100V61H38L61 84 45 100 0 55V45Z" />
           </svg>
         </span>
+        <span
+          v-else
+          :class="metaClass"
+          class="col-start-3 row-span-2 row-start-1 self-center justify-self-center rotate-180 whitespace-nowrap text-black/60 [writing-mode:vertical-rl]"
+        >
+          Details soon
+        </span>
+        -->
+
+        <span
+          :class="metaClass"
+          class="col-start-3 row-span-2 row-start-1 self-center justify-self-center rotate-180 whitespace-nowrap text-black/60 [writing-mode:vertical-rl]"
+        >
+          Details soon
+        </span>
+
       </span>
     </span>
-  </button>
+<!-- </button)-->  
+  </div>
 </template>
