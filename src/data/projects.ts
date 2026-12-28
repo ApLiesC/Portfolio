@@ -47,7 +47,7 @@ export const projects: Project[] = [
     title: "Online Game Webstore",
     date: "Jan 2025 - Mar 2025",
     description:
-      "An online game store where users can browse games, manage their carts and personal libraries, while administrators manage game listings and categories through a dedicated dashboard.",
+      "An online game store where users can browse games, manage their carts and personal libraries, while admins manage game listings and categories through a dashboard.",
     tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "jQuery", "Node.js", "Express.js", "MySQL"],
     link: "",
   },

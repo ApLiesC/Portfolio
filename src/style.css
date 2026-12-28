@@ -25,12 +25,12 @@
 }
 
 @utility type-heading {
-  @apply font-display text-[clamp(4rem,11vw,12rem)] leading-none uppercase;
+  @apply font-display text-[clamp(4.5rem,8vw,9rem)] leading-none uppercase;
 }
 
 /* Shared row title (Education and ProjectCard) */
 @utility type-title {
-  @apply font-display text-[clamp(1.75rem,2.8vw,3.5rem)] leading-[1.15] tracking-[0.015em] [word-spacing:0.08em] uppercase;
+  @apply font-display text-[clamp(2rem,2.3vw,2.75rem)] leading-[1.15] tracking-[0.015em] [word-spacing:0.08em] uppercase;
 }
 
 @utility type-body {
