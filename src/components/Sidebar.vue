@@ -117,9 +117,24 @@ async function handleSidebarClick() {
           :key="link.id"
           type="button"
           @click.stop="navigateToSection(link.id)"
-          class="block w-full py-4 px-4 text-left text-2xl font-bold uppercase tracking-[0.2em] text-slate-300 hover:text-[#1a1a1a] hover:bg-[#D6D6D0] transition-colors duration-100 ease-out"
+          class="group block w-full overflow-hidden text-left"
         >
-          {{ link.label }}
+          <span class="grid">
+            <!-- Front -->
+            <span
+              class="col-start-1 row-start-1 px-4 py-4 text-2xl font-bold uppercase tracking-[0.2em] text-slate-300 transition-[translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] flip-active:-translate-y-full"
+            >
+              {{ link.label }}
+            </span>
+
+            <!-- Back -->
+            <span
+              aria-hidden="true"
+              class="hidden! col-start-1 row-start-1 translate-y-full bg-[#D6D6D0] px-4 py-4 text-2xl font-bold uppercase tracking-[0.2em] text-[#1a1a1a] flip:grid! flip-active:translate-y-0 transition-[translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              {{ link.label }}
+            </span>
+          </span>
         </button>
       </div>
     </nav>
