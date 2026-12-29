@@ -1,19 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Anton", "Oswald", Impact, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-ivory: #eeefea;
+  --color-ink: #0a0a0a;
+
+  --text-copy: clamp(1rem, 1.15vw, 1.25rem);
+}
+
+/* The flip only runs on wide screens with a real pointer */
+@custom-variant flip (@media (hover: hover) and (min-width: 1024px));
+
+/* Flip layout while the parent .group is hovered or keyboard-focused */
+@custom-variant flip-active {
+  @media (hover: hover) and (min-width: 1024px) {
+    &:is(:where(.group):hover *, :where(.group):focus-visible *) {
+      @slot;
+    }
+  }
+}
+
+@utility type-heading {
+  @apply font-display text-[clamp(4.5rem,8vw,9rem)] leading-none uppercase;
+}
+
+/* Shared row title (Education and ProjectCard) */
+@utility type-title {
+  @apply font-display text-[clamp(2rem,2.3vw,2.75rem)] leading-[1.15] tracking-[0.015em] [word-spacing:0.08em] uppercase;
+}
+
+@utility type-body {
+  @apply font-body text-copy leading-normal text-pretty;
+}
+
+/* Shared section spacing and color */
+@utility page-section {
+  @apply mb-40 text-ivory;
+}
+
+/* Shared section wrapper */
+@utility page-section {
+  @apply mb-40 text-ivory;
+}
+
+/* Shared horizontal page padding */
+@utility gutter {
+  @apply px-4 md:px-6;
+}
+
 @layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    background-color: var(--color-ink);
+  }
+
   html {
     scroll-behavior: auto;
-    scrollbar-width: none;
   }
 
   body {
-    overscroll-behavior-y: none;
-    scrollbar-width: none;
+    min-height: 100%;
   }
 
   /* Chrome, Safari, Edge */
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
   *::-webkit-scrollbar {
     display: none;
     width: 0;

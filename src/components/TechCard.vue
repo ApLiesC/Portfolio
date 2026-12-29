@@ -1,33 +1,25 @@
-
 <script setup lang="ts">
-defineProps<{
-  name: string;
-  icon: string;
-  description: string;
-}>();
+import type { Tech } from '../data/technologies'
+
+defineProps<Tech>()
 </script>
 
 <template>
-  <div class="grid grid-cols-[48px_1fr] items-start gap-5">
-    <div class="flex items-start justify-center">
-      <img
-        :src="icon"
-        :alt="name"
-        :class="[
-          'h-12 w-12 object-contain',
-          name === 'Git & GitHub' ? 'brightness-0 invert' : ''
-        ]"
-      />
-    </div>
+  <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] content-start items-start gap-x-4">
+    <!-- Decorative: the name next to it already says what it is -->
+    <img
+      :src="icon"
+      alt=""
+      loading="lazy"
+      class="size-10 object-contain"
+      :class="{ 'brightness-0 invert': invert }"
+    />
 
-    <div class="min-w-0">
-      <h4 class="text-xl font-bold tracking-tight text-slate-100">
-        {{ name }}
-      </h4>
-
-      <p class="mt-2 text-base leading-relaxed text-slate-400">
+    <div>
+      <h4 class="type-body font-bold">{{ name }}</h4>
+      <p class="type-body mt-1 max-w-[40ch] text-ivory/70">
         {{ description }}
       </p>
     </div>
-  </div>
+  </li>
 </template>

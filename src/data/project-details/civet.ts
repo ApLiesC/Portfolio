@@ -415,4 +415,187 @@ export const civetProjectContent = {
   },
 
 
+connectingEverything: {
+  number: '05',
+  title: 'Connecting Everything',
+
+  description: [
+    'After preparing the dataset and training the models, the next step was to connect them into a complete monitoring system.',
+    'The system processes CCTV footage frame by frame, combines information from different analysis methods, and uses observations over time to determine the civet\'s behavior. This is important because a single image does not always provide enough information to understand what the animal is doing.',
+  ],
+
+  processingFootage: {
+    heading: '5.1 Processing CCTV footage',
+    description: [
+      'The pipeline starts by reading a CCTV recording and extracting frames at configured intervals. Instead of analyzing every frame, sampling reduces the amount of data the system needs to process while still providing observations throughout the recording.',
+      'At the same time, the system reads the timestamp displayed on the CCTV footage using Optical Character Recognition (OCR). It first attempts to recognize the time and, when available, the date. Once a timestamp is successfully read, the system uses the video timeline to estimate the time of subsequent frames.',
+      'This connects the system\'s observations to the original recording time, allowing behaviors to be recorded with meaningful timestamps.',
+    ],
+  },
+
+  objectDetection: {
+    heading: '5.2 Detecting the civet and food tray',
+    description: [
+      'Each sampled frame is passed through the trained YOLO11n object detection model to locate the civet and identify nearby food trays.',
+      'The detector returns bounding boxes around detected objects. The civet\'s bounding box is also used to crop the animal from the original frame, giving the behavior classifier a closer view while reducing irrelevant background information.',
+      'Detecting food trays separately provides additional context for determining whether the civet is eating.',
+    ],
+  },
+
+  movementAndBehavior: {
+    heading: '5.3 Understanding movement and behavior',
+    description: [
+      'Once the civet is detected, the system analyzes its movement and behavior using three sources of information.',
+    ],
+
+    analyses: [
+      {
+        heading: 'Movement analysis',
+        description: [
+          'The movement analyzer tracks the center of the civet\'s bounding box across consecutive sampled frames. By measuring how far this center moves over time, the system estimates the civet\'s movement speed.',
+          'It then identifies the movement state as:',
+        ],
+        points: [
+          {
+            label: 'Locomotion',
+            description: 'Movement reaches or exceeds the configured speed threshold.',
+          },
+          {
+            label: 'Stationary',
+            description: 'Movement remains below the threshold.',
+          },
+          {
+            label: 'Unknown',
+            description: 'There are not yet enough observations to estimate movement.',
+          },
+        ],
+        conclusion: 'This allows the system to recognize locomotion through changes across frames, rather than trying to identify movement from a single image.',
+      },
+      {
+        heading: 'Behavior classification',
+        description: [
+          'When the civet is detected and considered stationary, its cropped image is passed to the behavior classification model.',
+          'The classifier recognizes two behaviors:',
+        ],
+        points: [
+          {
+            label: 'Eating',
+            description: '',
+          },
+          {
+            label: 'Resting',
+            description: '',
+          },
+        ],
+        additionalDescription: [
+          'Predictions must meet a configured confidence threshold. If the model is not confident enough, the prediction is treated as uncertain rather than automatically accepted.',
+          'Locomotion is handled separately through movement analysis because it requires observing changes over time.',
+        ],
+      },
+      {
+        heading: 'Food-tray proximity analysis',
+        description: [
+          'To provide additional evidence for eating, the system measures the distance between the civet\'s bounding box and the nearest detected food tray.',
+          'The distance is adjusted relative to the civet\'s bounding-box height, allowing the system to evaluate proximity in proportion to the animal\'s apparent size in the image.',
+        ],
+      },
+    ],
+  },
+
+  behaviorDecision: {
+    heading: '5.4 Combining evidence to determine behavior',
+    description: [
+      'The system combines movement analysis, behavior classification, and food-tray proximity through a behavior decision component.',
+      'For example, a classifier prediction of eating is considered alongside whether the civet is sufficiently close to a detected food tray. This provides more context than relying on the classification result alone.',
+      'The decision component evaluates the available evidence before assigning a behavior. If the evidence is insufficient, the system keeps the observation uncertain instead of forcing it into a behavior category.',
+      'This approach helps reduce incorrect eating records caused by visual similarities between eating and other stationary postures.',
+    ],
+  },
+
+  activityConfirmation: {
+    heading: '5.5 Confirming activity over time',
+    description: [
+      'Individual frame predictions can fluctuate because of changes in posture, unclear images, or temporary detection problems. Recording every prediction immediately could create many short and inconsistent activity intervals.',
+      'To address this, the system uses behavior decision and confirmation logic, together with configurable time tolerances, to make activity records more stable.',
+      'It maintains three overall activity states:',
+    ],
+    points: [
+      {
+        label: 'Active',
+        description: 'The civet is moving or eating.',
+      },
+      {
+        label: 'Inactive',
+        description: 'The civet is detected, stationary, and classified as resting.',
+      },
+      {
+        label: 'Not Visible',
+        description: 'The civet cannot be detected beyond the configured time tolerance.',
+      },
+    ],
+    conclusion: 'Uncertain observations are handled separately. They are not automatically treated as inactive, since an unclear observation does not necessarily mean the civet is resting.',
+  },
+
+  eatingEvents: {
+    heading: '5.6 Tracking eating events',
+    description: [
+      'Besides recording overall activity, the system tracks eating as a separate type of event.',
+      'Rather than treating every eating prediction as a new occurrence, the eating event tracker groups observations into a continuous eating episode. Short interruptions can be tolerated so that a brief uncertain observation does not unnecessarily split one episode into multiple events.',
+    ],
+    configuration: [
+      {
+        label: 'Minimum duration',
+        value: '5 seconds',
+      },
+      {
+        label: 'Gap tolerance',
+        value: '3 seconds',
+      },
+    ],
+    conclusion: [
+      'Each confirmed eating event is recorded with an event ID, start time, end time, and duration.',
+      'This makes it possible to examine not only how long the civet was active, but also when eating occurred and how frequently eating episodes were recorded.',
+    ],
+  },
+
+  outputRecords: {
+    heading: '5.7 Turning observations into records',
+    description: [
+      'After processing the CCTV recording, the system saves the results in several formats. Each output serves a different purpose:',
+    ],
+    outputs: [
+      {
+        label: 'Activity records',
+        description: 'Stores the start and end times of each recorded activity state, such as Active, Inactive, and Not Visible.',
+      },
+      {
+        label: 'Annotated video',
+        description: 'Shows the CCTV footage with detection boxes and visual annotations to make the system\'s analysis easier to review.',
+      },
+      {
+        label: 'Behavior results',
+        description: 'Stores frame-level observations, including detection, movement, classification, and behavior information.',
+      },
+      {
+        label: 'Civet monitoring report',
+        description: 'Provides an Excel summary of the monitoring results, including activity summaries and visualizations.',
+      },
+      {
+        label: 'Eating frequency',
+        description: 'Summarizes how many eating episodes were recorded within configured time intervals.',
+      },
+      {
+        label: 'Eating records',
+        description: 'Stores individual eating episodes, including their event IDs, start times, end times, and durations.',
+      },
+      {
+        label: 'Session metadata',
+        description: 'Stores information about the processing session and the CCTV recording.',
+      },
+    ],
+    conclusion: 'Together, these outputs turn CCTV footage into structured records that can be reviewed, analyzed, and used to support the zoo\'s existing monitoring process.',
+  },
+},
+
+
 }

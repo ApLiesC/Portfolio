@@ -14,8 +14,8 @@ const emit = defineEmits<{
 
 const links = [
   { label: 'About', id: 'about' },
-  { label: 'Tech Stack', id: 'techstack' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Tech Stack', id: 'techstack' },
   { label: 'Education', id: 'education' },
 ]
 
@@ -90,7 +90,7 @@ async function handleSidebarClick() {
   >
     <AsciiKoiPond
       class="absolute inset-0 z-0 h-full w-full"
-      :dim="0.75"
+      :dim="0.65"
       :font-size="10"
       :fps="24"
     />
@@ -106,7 +106,7 @@ async function handleSidebarClick() {
       </h2>
 
       <p class="text-xl text-slate-400 font-medium tracking-wide pt-2">
-        Thailand
+        Chiang Mai, Thailand
       </p>
     </div>
 
@@ -117,9 +117,24 @@ async function handleSidebarClick() {
           :key="link.id"
           type="button"
           @click.stop="navigateToSection(link.id)"
-          class="block w-full py-4 px-4 text-left text-2xl font-bold uppercase tracking-[0.2em] text-slate-300 hover:text-[#1a1a1a] hover:bg-[#D6D6D0] transition-colors duration-100 ease-out"
+          class="group block w-full overflow-hidden text-left"
         >
-          {{ link.label }}
+          <span class="grid">
+            <!-- Front -->
+            <span
+              class="col-start-1 row-start-1 px-4 py-4 text-2xl font-bold uppercase tracking-[0.2em] text-slate-300 transition-[translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] flip-active:-translate-y-full"
+            >
+              {{ link.label }}
+            </span>
+
+            <!-- Back -->
+            <span
+              aria-hidden="true"
+              class="hidden! col-start-1 row-start-1 translate-y-full bg-[#D6D6D0] px-4 py-4 text-2xl font-bold uppercase tracking-[0.2em] text-[#1a1a1a] flip:grid! flip-active:translate-y-0 transition-[translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              {{ link.label }}
+            </span>
+          </span>
         </button>
       </div>
     </nav>
@@ -129,9 +144,43 @@ async function handleSidebarClick() {
         v-for="social in socials"
         :key="social.name"
         :href="social.url"
-        class="text-2xl text-slate-400 hover:text-slate-100 font-medium transition-colors"
+        :target="social.name === 'GitHub' ? '_blank' : undefined"
+        :rel="social.name === 'GitHub' ? 'noopener noreferrer' : undefined"
+        class="group flex items-center gap-3 text-slate-400 transition-colors hover:text-slate-100"
       >
-        {{ social.name }}
+        <span class="shrink-0">
+          <svg
+            v-if="social.name === 'GitHub'"
+            class="size-8"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.32.47-2.39 1.23-3.23-.12-.3-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.13 3.18.77.84 1.23 1.91 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z" />
+          </svg>
+
+          <svg
+            v-else
+            class="size-8"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+        </span>
+
+        <span class="flex min-w-0 flex-col">
+          <span class="text-body font-medium text-slate-500">
+            {{ social.name }}
+          </span>
+          <span class="type-body truncate text-slate-100">
+            {{ social.display }}
+          </span>
+        </span>
       </a>
     </div>
   </aside>
